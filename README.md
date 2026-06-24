@@ -74,6 +74,9 @@ y = wiener_kan_forward(x, filters, layers)
 
 ## Data
 
-No raw or processed experimental dataset is included in this code-only release.
-The file in this repository is a reference implementation of the method rather
-than the full internal research workspace.
+The dataset associated with this work is available on IEEE DataPort:
+[MET nonlinear](https://ieee-dataport.org/documents/met-nonlinear).
+
+This GitHub repository does not mirror or redistribute the dataset. It remains
+a code-only reference implementation of the method rather than the full
+internal research workspace.
