@@ -9,12 +9,27 @@ understand and reproduce the model structure.
 
 ## Contents
 
-- `wiener_kan_core.py` - NumPy implementation of the core functions:
-  - local frequency-response fitting to second-order IIR kernels;
-  - Wiener linear front-end inference with a parallel biquad bank;
-  - constrained KAN spline edge functions with odd/even symmetry options;
-  - LUT construction and lookup for embedded inference;
-  - amplitude-frequency MAE (AFMAE) style loss utilities.
+Each core algorithm mentioned in the manuscript is kept in a separate Python
+module:
+
+- `frequency_response.py` - relative frequency response, second-order WS gain,
+  and local biquad fitting for Wiener front-end initialization.
+- `wiener_frontend.py` - parallel second-order IIR/Wiener linear layer.
+- `kan_spline.py` - sign-, symmetry-, and positivity-constrained KAN spline
+  edge functions.
+- `wiener_kan.py` - end-to-end pointwise Wiener-KAN feedforward inference.
+- `lut_inference.py` - precomputed KAN lookup-table construction and runtime
+  lookup.
+- `losses.py` - MAE, AFMAE, AF-MSE, and MAE+AFMAE training objectives.
+- `metrics.py` - frequency drift, sensitivity drift, and in-band linearity
+  metrics.
+- `parallel_wiener.py` - three-branch parallel Wiener equivalent model used
+  for large-signal mechanism analysis.
+- `data_partition.py` - deterministic split helpers for frequency-magnitude
+  response-matrix experiments.
+- `embedded_export.py` - small C-array export helpers for IIR and LUT artifacts.
+- `wiener_kan_core.py` - compatibility import surface that re-exports the
+  split modules.
 
 ## Model Summary
 
